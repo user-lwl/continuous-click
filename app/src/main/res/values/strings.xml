@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">连点助手</string>
+    <string name="service_desc">用于在指定屏幕位置执行连续点击。开启后屏幕边缘会出现可拖动的控制条与目标圆点，仅在你自己按下开始后才会点击，不会读取或上传任何屏幕内容。</string>
+</resources>

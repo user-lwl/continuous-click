@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif">
+  <defs>
+    <linearGradient id="phoneBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F1620"/>
+      <stop offset="1" stop-color="#131C27"/>
+    </linearGradient>
+    <linearGradient id="gameBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#233247"/>
+      <stop offset="1" stop-color="#1A2431"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D7EFF"/>
+      <stop offset="1" stop-color="#1FC08A"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FF4D6A" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="700" fill="#F5F7FA"/>
+
+  <!-- ============ 手机 1：主界面 ============ -->
+  <g transform="translate(70,60)">
+    <rect x="0" y="0" width="330" height="580" rx="34" fill="#0B1017"/>
+    <rect x="7" y="7" width="316" height="566" rx="28" fill="url(#phoneBg)"/>
+    <rect x="120" y="16" width="90" height="8" rx="4" fill="#1E2A38"/>
+
+    <text x="30" y="76" font-size="26" font-weight="700" fill="#F2F6FA">连点助手</text>
+    <text x="30" y="102" font-size="12.5" fill="#7E93AA">指定屏幕位置 · 自动高速连续点击</text>
+
+    <!-- 状态卡 -->
+    <rect x="24" y="122" width="282" height="150" rx="16" fill="#1A2330"/>
+    <text x="42" y="152" font-size="14" fill="#2FBF71" font-weight="600">无障碍服务：已开启 ✓</text>
+    <text x="42" y="174" font-size="11" fill="#7E93AA">不 Root 也能在其他应用之上点击</text>
+    <rect x="42" y="190" width="246" height="34" rx="10" fill="#3D7EFF"/>
+    <text x="165" y="212" font-size="13" fill="#0B1A33" text-anchor="middle" font-weight="600">① 去开启无障碍服务</text>
+    <rect x="42" y="232" width="246" height="34" rx="10" fill="#2FBF71"/>
+    <text x="165" y="254" font-size="13" fill="#08130C" text-anchor="middle" font-weight="600">② 显示悬浮控制条</text>
+
+    <!-- 说明卡 -->
+    <rect x="24" y="288" width="282" height="196" rx="16" fill="#1A2330"/>
+    <text x="42" y="316" font-size="13.5" fill="#F2F6FA" font-weight="600">使用步骤</text>
+    <g font-size="11.5" fill="#9DB0C6">
+      <text x="42" y="342">1. 开启无障碍服务</text>
+      <text x="42" y="364">2. 拖圆点到要连点的位置</text>
+      <text x="42" y="386">3. 调间隔，点开始</text>
+      <text x="42" y="408">4. 停止：按钮或音量键</text>
+    </g>
+    <line x1="42" y1="424" x2="288" y2="424" stroke="#26313F" stroke-width="1"/>
+    <text x="42" y="446" font-size="11" fill="#54677D">不读取屏幕内容 · 不联网 · 不上传数据</text>
+    <text x="42" y="466" font-size="11" fill="#54677D">纯本地运行，源码完全公开</text>
+
+    <rect x="24" y="500" width="282" height="52" rx="14" fill="#161F2B"/>
+    <text x="165" y="524" font-size="12" fill="#8FA3B8" text-anchor="middle">华为 / 鸿蒙：允许后台活动</text>
+    <text x="165" y="542" font-size="11" fill="#54677D" text-anchor="middle">避免被系统清理导致中断</text>
+  </g>
+
+  <!-- ============ 手机 2：游戏内悬浮控制 ============ -->
+  <g transform="translate(500,60)">
+    <rect x="0" y="0" width="330" height="580" rx="34" fill="#0B1017"/>
+    <rect x="7" y="7" width="316" height="566" rx="28" fill="url(#gameBg)"/>
+
+    <!-- 抽象游戏画面 -->
+    <g opacity="0.5">
+      <rect x="30" y="90" width="270" height="120" rx="12" fill="#2C3D55"/>
+      <rect x="30" y="400" width="80" height="80" rx="10" fill="#33465F"/>
+      <rect x="130" y="420" width="80" height="60" rx="10" fill="#33465F"/>
+      <rect x="230" y="400" width="70" height="80" rx="10" fill="#33465F"/>
+      <circle cx="165" cy="330" r="46" fill="#3A4F6B"/>
+    </g>
+    <text x="165" y="52" font-size="11" fill="#6C8098" text-anchor="middle">← 游戏画面（任意应用）</text>
+
+    <!-- 目标圆点（点击穿透态） -->
+    <g filter="url(#glow)">
+      <circle cx="165" cy="330" r="34" fill="#FF4D6A" fill-opacity="0.16" stroke="#FF4D6A" stroke-width="2.5"/>
+      <circle cx="165" cy="330" r="3" fill="#FF4D6A"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.6">
+      <line x1="165" y1="282" x2="165" y2="290"/>
+      <line x1="165" y1="370" x2="165" y2="378"/>
+      <line x1="117" y1="330" x2="125" y2="330"/>
+      <line x1="205" y1="330" x2="213" y2="330"/>
+    </g>
+
+    <!-- 控制条 -->
+    <g filter="url(#soft)">
+      <rect x="24" y="86" width="196" height="196" rx="16" fill="#1B2432" fill-opacity="0.97" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="38" y="110" font-size="11.5" fill="#8FA3B8">⠿  连点助手</text>
+      <text x="204" y="110" font-size="13" fill="#B8C7D9" text-anchor="end">—</text>
+
+      <rect x="38" y="120" width="34" height="30" rx="9" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="55" y="141" font-size="14" fill="#EAF1F8" text-anchor="middle">−</text>
+      <text x="122" y="140" font-size="11.5" fill="#EAF1F8" text-anchor="middle">50ms · 20 次/秒</text>
+      <rect x="172" y="120" width="34" height="30" rx="9" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="189" y="141" font-size="14" fill="#EAF1F8" text-anchor="middle">+</text>
+
+      <rect x="38" y="156" width="168" height="28" rx="9" fill="#FFFFFF" fill-opacity="0.09"/>
+      <text x="122" y="175" font-size="11" fill="#B8C7D9" text-anchor="middle">停止上限：1000 次（点击切换）</text>
+
+      <rect x="38" y="194" width="168" height="42" rx="10" fill="#E5484D"/>
+      <text x="122" y="221" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="600">■  停止</text>
+
+      <text x="122" y="256" font-size="10.5" fill="#8FA3B8" text-anchor="middle">已点击 836 次 · 19 次/秒</text>
+    </g>
+
+    <!-- 提示标注 -->
+    <g font-size="10.5" fill="#6C8098">
+      <line x1="228" y1="215" x2="286" y2="215" stroke="#6C8098" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="262" y="200" text-anchor="start">手指一碰控制条</text>
+      <text x="262" y="232" text-anchor="start">自动暂停注入</text>
+    </g>
+    <g font-size="10.5" fill="#6C8098">
+      <line x1="199" y1="330" x2="246" y2="330" stroke="#6C8098" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="250" y="326" text-anchor="start">目标点</text>
+      <text x="250" y="342" text-anchor="start">（点击穿透）</text>
+    </g>
+
+    <g font-size="10.5" fill="#6C8098">
+      <text x="24" y="516">停止方式：红色按钮 / 音量键 / 次数上限</text>
+    </g>
+  </g>
+
+  <!-- 标题 -->
+  <rect x="0" y="660" width="900" height="40" fill="#F5F7FA"/>
+  <text x="450" y="686" font-size="12" fill="#8A97A6" text-anchor="middle">免 Root · 纯本地 · 无网络权限 · 支持 Android 7.0 及以上</text>
+</svg>

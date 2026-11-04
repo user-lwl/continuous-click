@@ -1,0 +1,22 @@
+# 忽略本地工具链与产物
+_sdk/
+out/
+*.zip
+
+# 签名文件绝对不要进仓库
+*.keystore
+*.jks
+*.p12
+
+# 构建/IDE 杂物
+*.idsig
+*.class
+.idea/
+.gradle/
+local.properties
+*.iml
+
+# 系统杂物
+.DS_Store
+Thumbs.db
+desktop.ini
