@@ -28,7 +28,7 @@
 
 ## 安装
 
-1. 下载 [`dist/AutoClick-v1.2.apk`](dist/AutoClick-v1.2.apk)
+1. 从 [GitHub Releases](https://github.com/user-lwl/continuous-click/releases/latest) 下载 `AutoClick-v1.2.apk`
 2. 传到手机安装，系统提示“外部来源应用”时允许一次
 3. 支持 Android 7.0（API 24）及以上，华为 / 小米 / OPPO / vivo 均可
 
@@ -100,7 +100,7 @@ bash tools/fetch_sdk.sh
 # 2. 打包
 bash build.sh
 
-# 产物：dist/AutoClick-v1.2.apk
+# 打包完成后生成已签名的 AutoClick-v1.2.apk
 ```
 
 `build.sh` 内部流程：
@@ -115,7 +115,7 @@ aapt2 compile  →  aapt2 link（生成 R.java）  →  javac  →  d8  →  zip
 ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 ```
 
-签名用的是脚本自动生成的本地调试密钥 `release.keystore`（口令默认 `autoclick123`，可用 `KS_PASS` 环境变量覆盖）。**该文件已被 `.gitignore` 排除，不会提交到仓库，也不要把本地生成的密钥文件随源码压缩包对外分发。** `dist/` 中的 APK 仅用于本地安装体验，如要正式发布或上架应用商店，请删除开发密钥后重新生成自己的正式密钥再打包。
+签名用的是脚本自动生成的本地调试密钥 `release.keystore`（口令默认 `autoclick123`，可用 `KS_PASS` 环境变量覆盖）。**该文件已被 `.gitignore` 排除，不会提交到仓库，也不要把本地生成的密钥文件随源码压缩包对外分发。** 本地打包产出的 APK 仅用于本地安装体验，不随源码提交，正式安装包统一发布在 Releases 中；如要上架应用商店，请删除开发密钥后重新生成自己的正式密钥再打包。
 
 ## 目录结构
 
@@ -129,8 +129,7 @@ ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 ├── tools/
 │   ├── fetch_sdk.sh               下载构建工具链
 │   └── gen_icon.py                生成应用图标（纯 Python 标准库）
-├── docs/preview.svg               README 配图
-└── dist/AutoClick-v1.2.apk        已签名的安装包
+└── docs/preview.svg               README 配图
 ```
 
 ## 已知限制
@@ -147,7 +146,6 @@ ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 - 应用内新增「关于」卡片：作者信息、主页 / GitHub 链接与 MIT 许可说明
 - APK 内置 MIT 许可全文，可在「关于 → 查看 MIT 开源许可」中查看
 - 补充 README 隐私说明、开源许可说明与签名密钥提示
-- 移除未确认的 Releases 下载表述
 
 **v1.1**
 - 修复「开始后停不下来」：手指触碰控制条即暂停注入；新增音量键停止；新增次数上限自动停止
