@@ -1,6 +1,7 @@
 package com.om.autoclick;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -10,12 +11,17 @@ import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.util.Linkify;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 
 public class MainActivity extends Activity {
 
@@ -202,6 +208,50 @@ public class MainActivity extends Activity {
             }
         });
 
+        // ---- 关于 ----
+        LinearLayout about = new LinearLayout(this);
+        about.setOrientation(LinearLayout.VERTICAL);
+        about.setPadding(dp(16), dp(16), dp(16), dp(16));
+        about.setBackground(round(0xFF1A2330, 16));
+        LinearLayout.LayoutParams alp = matchWrap();
+        alp.topMargin = dp(14);
+        root.addView(about, alp);
+
+        TextView aTitle = new TextView(this);
+        aTitle.setText("关于");
+        aTitle.setTextSize(14);
+        aTitle.setTextColor(0xFFF2F6FA);
+        about.addView(aTitle);
+
+        String versionName = "";
+        try {
+            versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) { }
+        String versionLabel = TextUtils.isEmpty(versionName) ? "" : " v" + versionName;
+
+        TextView aBody = new TextView(this);
+        aBody.setTextSize(12.5f);
+        aBody.setTextColor(0xFF9DB0C6);
+        aBody.setLinkTextColor(0xFF3D7EFF);
+        aBody.setLineSpacing(dp(4), 1f);
+        aBody.setPadding(0, dp(8), 0, dp(10));
+        aBody.setText("连点助手 · AutoClick" + versionLabel + "\n"
+                + "©2026 by user-lwl\n"
+                + "采用 MIT 开源许可证，源码公开、可自行审阅\n"
+                + "主页：https://www.user-lwl.cn/\n"
+                + "GitHub：https://github.com/user-lwl");
+        Linkify.addLinks(aBody, Linkify.WEB_URLS);
+        aBody.setMovementMethod(LinkMovementMethod.getInstance());
+        about.addView(aBody);
+
+        TextView btnLicense = button("查看 MIT 开源许可", 0xFF2A3546, 0xFFD6E2EE);
+        about.addView(btnLicense, matchH(dp(42)));
+        btnLicense.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                showLicenseDialog();
+            }
+        });
+
         TextView foot = new TextView(this);
         foot.setTextSize(11);
         foot.setTextColor(0xFF54677D);
@@ -211,6 +261,46 @@ public class MainActivity extends Activity {
         root.addView(foot);
 
         return scroll;
+    }
+
+    /**
+     * 读取内置的 MIT 许可全文并以弹窗展示
+     *
+     * @author user-lwl
+     * @Date 2026-12-18 16:15
+     */
+    private void showLicenseDialog() {
+        String licenseText;
+        try {
+            InputStream in = getResources().openRawResource(R.raw.license);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int len;
+            while ((len = in.read(buffer)) != -1) {
+                out.write(buffer, 0, len);
+            }
+            in.close();
+            licenseText = new String(out.toByteArray(), "UTF-8");
+        } catch (Exception e) {
+            licenseText = "MIT License\n\nCopyright (c) 2026 user-lwl";
+        }
+
+        TextView content = new TextView(this);
+        content.setText(licenseText);
+        content.setTextSize(12);
+        content.setTextColor(0xFFD6E2EE);
+        content.setLineSpacing(dp(3), 1f);
+        content.setPadding(dp(16), dp(16), dp(16), dp(16));
+        content.setTextIsSelectable(true);
+
+        ScrollView wrapper = new ScrollView(this);
+        wrapper.addView(content);
+
+        new AlertDialog.Builder(this)
+                .setTitle("MIT License")
+                .setView(wrapper)
+                .setPositiveButton("关闭", null)
+                .show();
     }
 
     private GradientDrawable solid(int color) {

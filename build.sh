@@ -6,8 +6,8 @@
 #   2. ANDROID_SDK=/path/to/Android/Sdk bash build.sh   使用已安装的 SDK
 set -euo pipefail
 
-VERSION_CODE="2"
-VERSION_NAME="1.1"
+VERSION_CODE="3"
+VERSION_NAME="1.2"
 APK_NAME="AutoClick-v${VERSION_NAME}.apk"
 KS="release.keystore"
 ALIAS="autoclick"

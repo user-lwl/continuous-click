@@ -28,7 +28,7 @@
 
 ## 安装
 
-1. 下载 [`dist/AutoClick-v1.1.apk`](dist/AutoClick-v1.1.apk)（或在 Releases 里下载）
+1. 下载 [`dist/AutoClick-v1.2.apk`](dist/AutoClick-v1.2.apk)
 2. 传到手机安装，系统提示“外部来源应用”时允许一次
 3. 支持 Android 7.0（API 24）及以上，华为 / 小米 / OPPO / vivo 均可
 
@@ -100,7 +100,7 @@ bash tools/fetch_sdk.sh
 # 2. 打包
 bash build.sh
 
-# 产物：dist/AutoClick-v1.1.apk
+# 产物：dist/AutoClick-v1.2.apk
 ```
 
 `build.sh` 内部流程：
@@ -115,7 +115,7 @@ aapt2 compile  →  aapt2 link（生成 R.java）  →  javac  →  d8  →  zip
 ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 ```
 
-签名用的是脚本自动生成的本地调试密钥 `release.keystore`（口令默认 `autoclick123`，可用 `KS_PASS` 环境变量覆盖）。**该文件已被 `.gitignore` 排除，自己打包会重新生成一个。** 要发布到应用商店请换成自己的正式密钥。
+签名用的是脚本自动生成的本地调试密钥 `release.keystore`（口令默认 `autoclick123`，可用 `KS_PASS` 环境变量覆盖）。**该文件已被 `.gitignore` 排除，不会提交到仓库，也不要把本地生成的密钥文件随源码压缩包对外分发。** `dist/` 中的 APK 仅用于本地安装体验，如要正式发布或上架应用商店，请删除开发密钥后重新生成自己的正式密钥再打包。
 
 ## 目录结构
 
@@ -124,13 +124,13 @@ ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 ├── app/src/main/
 │   ├── AndroidManifest.xml
 │   ├── java/com/om/autoclick/     源码
-│   └── res/                       图标、字符串、无障碍配置
+│   └── res/                       图标、字符串、无障碍配置、内置 MIT 许可文本
 ├── build.sh                       一键构建
 ├── tools/
 │   ├── fetch_sdk.sh               下载构建工具链
 │   └── gen_icon.py                生成应用图标（纯 Python 标准库）
 ├── docs/preview.svg               README 配图
-└── dist/AutoClick-v1.1.apk        已签名的安装包
+└── dist/AutoClick-v1.2.apk        已签名的安装包
 ```
 
 ## 已知限制
@@ -142,6 +142,12 @@ ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 - 只在模拟器之外的少量真机上验证过核心路径，机型差异（尤其 EMUI / HyperOS 的后台策略）可能需要手动放行
 
 ## 更新日志
+
+**v1.2**
+- 应用内新增「关于」卡片：作者信息、主页 / GitHub 链接与 MIT 许可说明
+- APK 内置 MIT 许可全文，可在「关于 → 查看 MIT 开源许可」中查看
+- 补充 README 隐私说明、开源许可说明与签名密钥提示
+- 移除未确认的 Releases 下载表述
 
 **v1.1**
 - 修复「开始后停不下来」：手指触碰控制条即暂停注入；新增音量键停止；新增次数上限自动停止
@@ -155,6 +161,14 @@ ANDROID_SDK=/path/to/Android/Sdk bash build.sh
 
 本项目仅供学习 Android 无障碍服务与手势注入技术、以及个人日常操作辅助使用。请遵守你所使用应用 / 游戏的用户协议与服务条款，因使用本工具导致的账号风险由使用者自行承担。请勿用于抢购、刷量、自动化营销等可能损害他人或平台利益的场景。
 
-## License
+## 隐私说明
 
-[MIT](LICENSE)
+本应用未声明任何网络权限，不读取屏幕内容（`android:canRetrieveWindowContent="false"`），不收集、不上传任何个人信息。点击间隔、停止上限等设置仅保存在本机应用私有存储中，卸载即清除。
+
+## 开源许可
+
+本项目采用 [MIT](LICENSE) 许可证，Copyright (c) 2026 user-lwl。完整许可全文已内置到 APK 中（`app/src/main/res/raw/license.txt`），也可在应用内「关于 → 查看 MIT 开源许可」查看。
+
+---
+
+连点助手 · AutoClick ©2026 by user-lwl · 主页：https://www.user-lwl.cn/ · GitHub：https://github.com/user-lwl
